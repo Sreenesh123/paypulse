@@ -8,9 +8,6 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  EUREKA_IMAGE: ghcr.io/${{ github.repository }}/eureka-server
-  PAYMENT_IMAGE: ghcr.io/${{ github.repository }}/payment-service
-  WALLET_IMAGE: ghcr.io/${{ github.repository }}/wallet-service
 
 jobs:
   build-and-test:
@@ -62,6 +59,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Set lowercase image names
+        run: |
+          REPO_LOWER=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')
+          echo "EUREKA_IMAGE=${{ env.REGISTRY }}/${REPO_LOWER}/eureka-server" >> $GITHUB_ENV
+          echo "PAYMENT_IMAGE=${{ env.REGISTRY }}/${REPO_LOWER}/payment-service" >> $GITHUB_ENV
+          echo "WALLET_IMAGE=${{ env.REGISTRY }}/${REPO_LOWER}/wallet-service" >> $GITHUB_ENV
 
       - name: Download build artifacts
         uses: actions/download-artifact@v4
